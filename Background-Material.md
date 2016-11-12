@@ -1,4 +1,5 @@
-# Getting Started
+Notes on basic use of R such as working with files and changing directories.
+
 
 ## Clear console
 
