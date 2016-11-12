@@ -437,7 +437,7 @@ NULL
 ```
 ## Matrices
 
-Matrices are indexed using the standard (i, j) notation.
+Matrices are indexed using the standard (row, col) notation.
 
 ```R
 > x <- matrix(1:6, 2, 3)
@@ -457,4 +457,62 @@ Indexes can also be missing which signifies the whole column/row:
 [1] 1 2
 > x[2, ]
 [1] 2 4 6
+```
+By default, subsetting returns a vector of length 1 instead of a 1x1 matrix.
+
+```R
+> x[1,2]
+[1] 3
+> x[1,2, drop = FALSE]
+     [,1]
+[1,]    3
+```
+## Partial Matching
+
+Works with `$` by default. Doesnt work with `[` and `[[` since they look for exact matches. You may specify to look for inexact names using the `exact = FALSE` argument.
+
+## Removing Missing Values
+
+```R
+> x <- c(1, 2, NA, 4, NA, 5)
+> x
+[1]  1  2 NA  4 NA  5
+> bad <- is.na(x)                        # Create a vector for NAs                            
+> bad
+[1] FALSE FALSE  TRUE FALSE  TRUE FALSE
+> x[!bad]                                # Logical subsetting
+[1] 1 2 4 5
+```  
+What if there are multiple objects or vectors? `complete.cases()` returns the elements that are non-missing for both objects.
+
+```R
+> x <- c(1, 2, NA, 4, NA, 5)
+> y <- c("a", "b", NA, "d", NA, "f")
+> good <- complete.cases(x, y)
+> good
+[1]  TRUE  TRUE FALSE  TRUE FALSE  TRUE
+> x[good]
+[1] 1 2 4 5
+> y[good]
+[1] "a" "b" "d" "f"
+```
+`complete.cases()` also works for lists and data frames.
+
+# Vectorised Operations
+By default, operations are element-wise.
+
+```R
+> x <- matrix(1:4, 2, 2); y <- matrix(rep(10, 4), 2, 2)
+> x*y            # Element-wise multiplication
+     [,1] [,2]
+[1,]   10   30
+[2,]   20   40
+> x/y            # Element-wise division
+     [,1] [,2]
+[1,]  0.1  0.3
+[2,]  0.2  0.4
+> x %*% y        # True matrix multiplication
+     [,1] [,2]
+[1,]   40   40
+[2,]   60   60
 ```
