@@ -228,3 +228,60 @@ Used to store tabular data.
 The `names()` function is a method of giving names to objects, increasing code readibility. Names may be given to vectors, lists and even matrices (using `dimnames()`).
 
 
+# Reading and Writing Data
+
+## Reading Data
+
+Functions for reading data in R:
+
+* Tabular data: `read.table()` and `read.csv()` reads data into data frames.
+
+* Text file lines: `readLines()`.
+
+* R Source files: `source()` and `dget()`.
+
+* Saved workspaces: `load()`.
+
+* Binary objects: `unserialize()`.
+
+## Writing data
+
+These pair with the functions above:
+
+* `write.table()`.
+
+* `writeLines()`.
+
+* `dump()`.
+
+* `dput()`.
+
+* `save()`.
+
+* `serialize()`.
+
+## Read Table Optimisations
+
+* Set `comment.char = ""` if there are no comments in the file.
+
+* Use `colClasses` argument to specify column class. This makes the read table operation much faster. A quick way of figuring out the classes of each column:
+
+```R
+initial <- read.table("datatable.txt", nrows = 100)
+classes <- sapply(initial, class)
+tabAll <- read.table("datatable.txt", colClasses = classes)
+```
+
+* Set `nrows` to save memory. See Unix `wc` to calculate the number of lines in a file.
+
+## Textual Formats
+
+* `dump()` and `dput()` useful because resulting format is editable.
+
+* Preserves the metadata such as the class of each column.
+
+* Works better with version control.
+
+* 
+
+
