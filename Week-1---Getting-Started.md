@@ -102,18 +102,18 @@ Using the `vector()` function:
 ```R
 > x <- vector("numeric", length = 10)
 > x
-  [1] 0 0 0 0 0 0 0 0 0 0 
+  [1] 0 0 0 0 0 0 0 0 0 0
 ```
 
 When different classes of objects are mixed using the `c()` function, R will create a vector of the same type, choosing the class of the lowest common denominator.
 
-The coersion rule is: `logical` > `integer` > `numeric` > `complex` > `character`. 
+The coersion rule is: `logical` > `integer` > `numeric` > `complex` > `character`.
 
-You can implicitly coerce using the `as.'class'()` function. 
+You can implicitly coerce using the `as.'class'()` function.
 
 ### Lists
 
-Lists are a special type of vector containing objects of different classes. 
+Lists are a special type of vector containing objects of different classes.
 
 ```R
 > x <- list(1, "a", TRUE, 1 + 4i)
@@ -127,7 +127,7 @@ Creating a matrix of dimensions 2 x 3 using the `matrix()` function.
 > m <- matrix(nrow = 2, ncol = 3)
 ```
 
-A matrix has the dimension attribute which is a vector length 2 `[nrow, ncol]`. Matrices are constructed column-wise. 
+A matrix has the dimension attribute which is a vector length 2 `[nrow, ncol]`. Matrices are constructed column-wise.
 
 A matrix can be created by assigning dimensions to a vector
 
@@ -206,7 +206,7 @@ Used to store tabular data.
 * Can store different classes of objects in each column.
 
 * Created by calling `read.table()` or `read.csv()` functions.
- 
+
 * Also have an attribute called `row.names`.
 
 ```R
@@ -282,6 +282,77 @@ tabAll <- read.table("datatable.txt", colClasses = classes)
 
 * Works better with version control.
 
-* 
+* Tends to take up lots of space.
+
+## Using dput
+`dput` can be used to deparse an object then read back using `source`.
+
+```R
+> y <- data.frame(a = 1, b = "a")
+> dput(y)
+structure(list(a = 1,
+               b = structure(1L, .Label = "a",
+                             class = "factor")),
+               .Names = c("a", "b"), row.names = c(NA, -1L),
+               class = "data.frame")
+> dput(y, file = "y.R")
+> new.y <- dget("y.R")
+> new.y
+  a b
+1 1 a
+```
+## Using dump
+
+`dump` can be used to deparse multiple objects then read back using `source`.
+
+```R
+> x <- "foo"
+> y <- data.frame(a = 1, b = "a")
+> dump(c("x", "y"), file = "data.R")
+> rm(x, y)
+> source("data.R")
+> y
+  a b
+1 1 a
+> x
+[1] "foo"
+```
+
+# Interfaces to the outside world
+
+* `file` opens a file.
+
+```R
+> str(file)
+function (description = "", open = "", blocking = TRUE,
+          encoding = getOption("encoding"))
+
+# description = name of the file
+# open = "r", "w", "a"
+```
 
 
+* `gzfile` opens a connection to a file compressed with gzip.
+
+```r
+> con <- gzfile("words.gz")
+> x <- readLines(con, 10)     # Read the first 10 lines
+```
+
+* `bzfile` opens a connection to a file compressed with bzip2.
+
+* `url` opens a connection to a webpage.
+
+```R
+## This might take time
+con <- url("http://www.jhsph.edu", "r")
+x <- readLines(con)
+> head(x)
+[1] "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">"
+[2] ""
+[3] "<html>"
+[4] "<head>"
+[5] "\t<meta http-equiv=\"Content-Type\" content=\"text/html;charset=utf-8
+```
+
+# Subsetting
