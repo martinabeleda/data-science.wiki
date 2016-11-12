@@ -356,3 +356,105 @@ x <- readLines(con)
 ```
 
 # Subsetting
+## Operators
+Used to extract subsets of R objects.
+
+* `[` returns an object of the same class as the original. Can be used to extract more than one element.
+
+* `[[` is used to extract elements of a list or data frame. Only used to extract a single element.
+
+* `$` is used to extract elements of a list or data frame by name.
+
+## Indexing
+### Numerical Index
+
+```R
+> x <- c("a", "b", "c", "c", "d", "a")
+> x[1]                   # Numerical indexing
+[1] "a"                  # Returns a vector with the first element
+> x[1:4]                 # Indexing a vector of elements
+[1] "a" "b" "c" "c"      # Returns a vector of the first 4 elements
+```
+
+### Logical Indexing
+
+```R
+> x[x > "a"]             # Logical indexing
+[1] "b" "c" "c" "d"      # Returns elements that are TRUE
+> u <- x > "a"           # Create a logical vector
+> u                      # Shows the result of the logical statement
+[1] FALSE  TRUE  TRUE  TRUE  TRUE FALSE       
+> x[u]                   # Another form of logical indexing
+[1] "b" "c" "c" "d"
+```
+## Subsetting a list
+
+```R
+> x <- list (foo = 1:4, bar =0.6)
+> x[1]         # Returns a list  
+$foo           # The first element is called foo
+[1] 1 2 3 4    # foo is a vector 1:4
+> x[[1]]       
+[1] 1 2 3 4    # Returns a sequence 1:4 (not a list)
+> x$bar        
+[1] 0.6        # Gives the element associated with bar
+> x[["bar"]]   # same as x$bar
+[1] 0.6
+> x["bar"]     # Returns a list with the element bar
+$bar
+[1] 0.6
+```
+You may extract multiple elements of a list using `[`
+
+```R
+> x <- list (foo = 1:4, bar =0.6, baz = "hello")
+> x[c(1,3)]             # Cannot use [[ or $
+$foo
+[1] 1 2 3 4
+
+$baz
+[1] "hello"
+
+> x[c("foo", "baz")]
+$foo
+[1] 1 2 3 4
+
+$baz
+[1] "hello"
+```
+
+Sometimes the name of the element is the result of a computation. For computed indices, the `[[` operator can be used. The `$` operator can only be used with literal names.
+
+```R
+> x <- list (foo = 1:4, bar =0.6, baz = "hello")
+> name <- "foo"    # Name is a computed indice
+> x[[name]]        # Pass the computed index for 'foo'
+[1] 1 2 3 4
+> x$name           # Doesn't work with $
+NULL
+> x$foo            # Foo is the literal name for the element  
+[1] 1 2 3 4
+```
+## Matrices
+
+Matrices are indexed using the standard (i, j) notation.
+
+```R
+> x <- matrix(1:6, 2, 3)
+> x
+     [,1] [,2] [,3]
+[1,]    1    3    5
+[2,]    2    4    6
+> x[1,2]
+[1] 3
+> x[2,1]
+[1] 2
+```
+Indexes can also be missing which signifies the whole column/row:
+
+```R
+> x[,1]
+[1] 1 2
+> x[2, ]
+[1] 2 4 6
+```
