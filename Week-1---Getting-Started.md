@@ -119,12 +119,112 @@ Lists are a special type of vector containing objects of different classes.
 > x <- list(1, "a", TRUE, 1 + 4i)
 ```
 
+### Matrices
 
+Creating a matrix of dimensions 2 x 3 using the `matrix()` function.
 
+```R
+> m <- matrix(nrow = 2, ncol = 3)
+```
 
+A matrix has the dimension attribute which is a vector length 2 `[nrow, ncol]`. Matrices are constructed column-wise. 
 
+A matrix can be created by assigning dimensions to a vector
 
+```R
+> m <- 1:10
+> m
+[1] 1 2 3 4 5 6 7 8 9 10
+> dim(m) <- c(2, 5)
+> m
+ [,1] [,2] [,3] [,4] [,5]
+ [1,] 1 3 5 7 9
+ [2,] 2 4 6 8 10
+```
 
+May also be constructed by binding columns and rows:
 
+```R
+> x <- 1:3
+> y <- 10:12
+> cbind(x, y)
+ x y
+[1,] 1 10
+[2,] 2 11
+[3,] 3 12
+> rbind(x, y)
+ [,1] [,2] [,3]
+x 1 2 3
+y 10 11 12
+```
+
+### Factors
+
+Factors are used to represent categorical data. They can be unordered or ordered. Factors are similar to enums in C where each label is assigned an integer where the factor is the vector of integers.
+
+```R
+> x <- factor(c("yes", "yes", "no", "yes", "no"))
+> x
+[1] yes yes no yes no
+Levels: no yes
+> table(x)            # Gives a frequency table for each level
+x
+no yes
+2 3
+> unclass(x)
+[1] 2 2 1 2 1         # Convert x into an integer vector
+attr(,"levels")
+[1] "no" "yes"
+```
+
+By default, levels are determined using alphabetical order.
+
+The order of the levels can be specified using the `levels()` function
+
+```R
+> x <- factor(c("yes", "yes", "no", "yes", "no"),
+ levels = c("yes", "no"))
+> x
+[1] yes yes no yes no
+Levels: yes no
+```
+
+## Missing Values
+
+* `is.na()` tests if a variable is `NA`.
+
+* `is.nan()` tests if a variable is `NaN`.
+
+## Data Frames
+
+Used to store tabular data.
+
+* A special type of list where each element has the same length.
+
+* Each element represents a column and each element is the number of rows.
+
+* Can store different classes of objects in each column.
+
+* Created by calling `read.table()` or `read.csv()` functions.
+ 
+* Also have an attribute called `row.names`.
+
+```R
+> x <- data.frame(foo = 1:4, bar = c(T, T, F, F))
+> x
+  foo bar
+1  1 TRUE
+2  2 TRUE
+3  3 FALSE
+4  4 FALSE
+> nrow(x)
+[1] 4
+> ncol(x)
+[1] 2
+```
+
+## Names
+
+The `names()` function is a method of giving names to objects, increasing code readibility. Names may be given to vectors, lists and even matrices (using `dimnames()`).
 
 
