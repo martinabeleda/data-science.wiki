@@ -1,4 +1,4 @@
-# R Intro
+# Getting Started
 
 ## Clear console
 
