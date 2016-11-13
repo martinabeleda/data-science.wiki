@@ -66,3 +66,38 @@ Initialises an infinite loop. The only way to exit the loop is by using `break`.
 `next` is used to skip an iteration of a loop.
 
 `return` is used to exit the function, returning a certain value.
+
+# Functions
+
+* R functions return whatever the last expression was.
+
+* May specify a default value
+
+* Functions may be defined within another function.
+
+* Functions are objects of the `function` class.
+
+## Arguments
+
+* Function arguments may be missing or have default values.
+
+* Arguments may be matched by position or by name.
+
+* If an argument has no default, this **must** be supplied by the user.
+
+* Matching procedure:
+  1. Check for exact matched for named arguments
+  2. Check for partial match (must be unique)
+  3. Check for positional match
+
+## Defining a function
+
+* Must specify the names of arguments and whether or not they have default values.
+
+* R uses lazy evaluation, so they are only evaluated as needed. If an argument is missing and is not used, there will be no error.
+
+* The `...` argument is often used when extending existing functions without writing out all the arguments.
+  * May also be used when the number of arguments cannot be known in advace. Such as the `paste` funciton which pastes together a number of strings.
+  * Arguments coming after the `...` must be explicitly named.
+
+# Scoping Rules
