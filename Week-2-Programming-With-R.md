@@ -191,3 +191,29 @@ This function returns a function to the object.
 3. Use a width limit
 
 4. Limit function length
+
+# Dates and Time
+
+* Dates are represented by the `dates` class.
+   * Stored as the number of days since 1970-01-01
+   * Must be coerced from a  character string using `unclass(as.date("1970-01-01"))`
+
+* Time is represented by `POSIXct` or `POSIXlt` classes.
+   * Stored as the number of seconds since 1970-01-01
+   * In `POSIXct`, times are represented as a large integer
+   * `POSIXlt` is a list storing other useful information such as the day of the week, year or month.
+
+* Useful functions 
+   * `weekdays`
+   * `months`
+   * `quarters`
+
+* `sys.time()` gives the current time
+
+* `strptime(string, format string)` can be used if time is represented in different formats.
+
+* You can perform operations on dates.
+   * Objects must be in the same format
+
+* R keeps track of time zones, daylight savings, leap years etc.
+
