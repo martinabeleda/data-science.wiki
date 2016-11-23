@@ -190,4 +190,4 @@ This function returns a function to the object.
 
 3. Use a width limit
 
-
+4. Limit function length
