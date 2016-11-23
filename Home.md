@@ -6,4 +6,4 @@ Notes for the data science specialisation.
 
 [Week 1 - Getting Started](https://github.com/martinabeleda/data-science-coursera/wiki/Week-1---Getting-Started)
 
-[Week 2 - ]()
+[Week 2 - Programming with R](https://github.com/martinabeleda/data-science-coursera/wiki/Week-2-Programming-With-R)
