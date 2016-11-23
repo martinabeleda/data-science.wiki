@@ -101,3 +101,47 @@ Initialises an infinite loop. The only way to exit the loop is by using `break`.
   * Arguments coming after the `...` must be explicitly named.
 
 # Scoping Rules
+## Symbol Binding
+
+* When searching for a symbol, R searches through **environments** to find a symbol. Use the `search()` function to see the search list.
+  1. Search the global environment
+  2. Search the namespaces of the packages in the search list
+  3. The base package is always at the end of the search list
+
+* There are separate namespaces for functions and objects.
+
+* Scoping rules determine how a value is bound to a free variable in a function.
+
+* R uses *lexical scoping*.
+
+## Lexical Scoping
+
+* A *free variable* is one that was not formally declared in the function header.
+
+* The rules for lexical scoping in R:
+
+   > The values of free variables are searched for in the environment in which the function was defined.
+
+* What is an environment?
+   * A collection of symbol and value pairs.
+       * Each symbol has a value bound to it.
+   * Each environment has a *parent* environment and may have multiple *children* environments.
+   * The **Empty** environment is at the top of the hierarchy (does not have a parent).
+   * The **Global** environment is the workspace.
+   * A function may be associated with an environment to create a *closure*.
+
+* How does R search for the value of a free variable?
+   1. Value is searched for in the environment where the function was defined.
+   2. Search continued in the parent environment.
+   3. Search continues to parent environments until the global environment of the package is reached.
+   4. Then the search continues down the search list.
+   5. If the symbol is still missing after the empty environment, an error is thrown.
+
+
+
+## Lexical Scoping Summary
+
+* Objective functions can be built into the environment of the function
+  * These can contain required parameters for the function.
+  * Reduces the need for long parameter lists.
+
