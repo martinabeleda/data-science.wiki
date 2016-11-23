@@ -137,11 +137,58 @@ Initialises an infinite loop. The only way to exit the loop is by using `break`.
    4. Then the search continues down the search list.
    5. If the symbol is still missing after the empty environment, an error is thrown.
 
+## Defining functions within functions
 
+* The environment in which a function is defined may be the body of another function (constructor function).
+
+```R
+make.power <- function(n) {
+   pow <- function(x) {
+   x^n
+   }
+   pow                        ## Return the pow function
+}
+```
+This function returns a function to the object.
+
+```R
+> cube <- make.power(3)     # Return a function with n = 3
+> square <- make.power(2)   # Return a function with n = 2
+> cube(3)
+[1] 27
+> square(3)
+[1] 9
+```
+
+* How to see what's in a function's environment.
+
+```R
+> ls(environment(cube))
+[1] "n"   "pow"
+> get("n", environment(cube))
+[1] 3
+```
+
+* In R, the value of an object is looked up in the environment in which the function is defined.
+
+* All objects must be stored in memory.
+
+* All functions contain a pointer to the environment in which it was defined. 
+
+```
 
 ## Lexical Scoping Summary
 
 * Objective functions can be built into the environment of the function
   * These can contain required parameters for the function.
   * Reduces the need for long parameter lists.
+
+# Coding Standards
+
+1. Use text files
+
+2. Use indenting
+
+3. Use a width limit
+
 
