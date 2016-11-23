@@ -175,7 +175,6 @@ This function returns a function to the object.
 
 * All functions contain a pointer to the environment in which it was defined. 
 
-```
 
 ## Lexical Scoping Summary
 
