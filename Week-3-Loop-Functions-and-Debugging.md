@@ -44,6 +44,7 @@ Used to evaluate a function over the margins of an array.
     * `MARGIN` is a vector indicating which margins to retain.
         * `MARGIN = 1` is for the rows (preserve the rows, collapse the columns)
         * `MARGIN = 2` is for the columns
+        * For a 3d array `MARGIN = c(1,2) to preserve the rows and columns and collapse the 3rd dimension.
     * `FUN` is the function to be applied.
     * `...` is for other parameters.
 
