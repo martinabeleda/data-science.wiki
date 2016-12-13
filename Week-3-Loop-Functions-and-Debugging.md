@@ -54,6 +54,51 @@ Used to evaluate a function over the margins of an array.
     * `colSums`
     * `colMeans`
 
+## Mapply
+
+A multivariate version of the previous functions.
+
+* `...` contains arguments to apply over
+
+* The function `FUN` has to take at least as many arguments as the number of lists passed. 
+
+* Applies the arguments `...` to the function `FUN`.
+
+* Used to allow functions to take vectorised inputs.
+
+## Tapply
+
+Used to apply functions to a subset of a vector.
+
+* A vector `x`
+
+* `INDEX` is a factor or a list of factors. Must be the same length as `x`
+    * Factor variable indicates which group a certain set of numbers in a  vector is.
+
+## Split
+
+Takes a vector and splits it into groups determined by a factor or list of factors.
+
+* Common to use `split` followed by `lapply`
+
+* `drop = TRUE` removes empty levels.
+
+* Splitting a data frame
+    * May use a variable within a data frame to `split`
+
+# Debugging Tools
+
+## Diagnosing the problem
+Indicator levels:
+
+1. `message` does not prohibit execution of function.
+
+2. `warning` means something unexpected happened but not necessarily fatal.
+
+3. `error` indicates a fatal problem has occurred.
+
+4. `condition` can be created by the user - more generic.
+
 
 
 
