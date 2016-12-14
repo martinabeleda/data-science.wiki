@@ -99,6 +99,36 @@ Indicator levels:
 
 4. `condition` can be created by the user - more generic.
 
+### Something's Wrong
+
+* What did you actually feed into the function?
+
+* Expected output.
+
+* Actual output.
+
+* Can you reproduce the problem?
+
+## Basic Tools
+
+* `traceback` prints out the function call stack.
+    * How many function calls you are in
+    * Where in the function call process did the error occur.
+
+* `debug` flags a function for debug mode.
+    * suspends execution at the first line of the function.
+
+* `browser` related to debug. 
+    * whenever this line is hit, the debugger begins.
+
+* `trace` allows you to insert debugging code into a function without editing the function.
+    * usually insert a call to the browser function.
+
+* `recover` error handler function - stops execution where error occurred and prints the function call stack.
+    * `options(error = recover)`
+
+* Can also use `print` statements throughout the code.
+
 
 
 
