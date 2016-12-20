@@ -16,6 +16,7 @@ Notes for the data science specialisation.
 
 ## Getting and Cleaning Data
 
+[Week 1](https://github.com/martinabeleda/data-science/wiki/Week-1)
 
 ## Exploratory Data Analysis
 
