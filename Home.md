@@ -22,11 +22,9 @@ Notes for the data science specialisation.
 # Data Camp
 
 ## R - Importing Data
-
-
+[Importing Data in R](https://github.com/martinabeleda/data-science/wiki/Importing-Data-in-R)
 
 ## Machine Learning
-
 [Intro to Machine Learning](https://github.com/martinabeleda/data-science/wiki/Intro-to-Machine-Learning)
 
 
