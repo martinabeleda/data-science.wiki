@@ -16,4 +16,13 @@
 
 * `summary(object)` - provides a statistical summary of each column of the object.
 
+* `head()` and `tail().
+
+* `print()` - entire dataset.
+
+* `hist()` - create a histogram.
+
+* `plot()` - create a scatterplot.
+
+
 
