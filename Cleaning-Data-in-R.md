@@ -24,7 +24,8 @@
 
 * `plot()` - create a scatterplot.
 
-# Subsetting
+# Cleaning Data Example
+## Subsetting
 
 ```R
 ## sales2 is available in your workspace
@@ -35,7 +36,7 @@ keep <- 5:(ncol(sales2)-15)
 # Subset sales2 using keep: sales3
 sales3 <- sales2[,keep]
 ```
-# Separating Columns
+## Separating Columns
 
 ```R
 ## sales3 is pre-loaded in your workspace
@@ -52,7 +53,7 @@ sales5 <- separate(sales4, sales_ord_create_dttm,
                    c("ord_create_dt", "ord_create_time"), sep = " ")
 ```
 
-# Identifying Dates
+## Identifying Dates
 
 * `stringr` package
     * `str_detect(vector, string)` - returns a subset of the elements in the vector that contain the string.
@@ -75,7 +76,7 @@ library(lubridate)
 # Coerce date columns into Date objects
 sales5[, date_cols] <- lapply(sales5[,date_cols], ymd)
 ```
-# Finding Missing Values
+## Finding Missing Values
 
 ```R
 ## stringr is loaded
@@ -91,5 +92,16 @@ num_missing <- sapply(missing, sum)
 
 # Print num_missing
 num_missing
+```
+## Combining Columns
+
+```R
+## tidyr is loaded
+
+# Combine the venue_city and venue_state columns
+sales6 <- unite(sales5, venue_city_state, venue_city, venue_state, sep = ", ")
+
+# View the head of sales6
+head(sales6, n = 6)
 ```
 
