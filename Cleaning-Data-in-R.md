@@ -15,3 +15,5 @@
     * `glimpse(object)` previews as much of the information as will fit. 
 
 * `summary(object)` - provides a statistical summary of each column of the object.
+
+
