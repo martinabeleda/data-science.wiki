@@ -1,6 +1,8 @@
+# Coursera
+
 Notes for the data science specialisation.
 
-# R Programming
+## R Programming
 
 [Background](https://github.com/martinabeleda/data-science-coursera/wiki/Background-Material)
 
@@ -12,7 +14,17 @@ Notes for the data science specialisation.
 
 [Week 4 - Simulation and Profiling](https://github.com/martinabeleda/data-science-coursera/wiki/Week-4-Simulation-and-Profiling)
 
-# Getting and Cleaning Data
+## Getting and Cleaning Data
 
 
-# Exploratory Data Analysis
+## Exploratory Data Analysis
+
+# Data Camp
+
+## R - Importing Data
+
+## Machine Learning
+
+
+
+
