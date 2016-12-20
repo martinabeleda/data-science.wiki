@@ -24,5 +24,15 @@
 
 * `plot()` - create a scatterplot.
 
+# Subsetting
 
+```R
+## sales2 is available in your workspace
+
+# Define a vector of column indices: keep
+keep <- 5:(ncol(sales2)-15)
+
+# Subset sales2 using keep: sales3
+sales3 <- sales2[,keep]
+```
 
