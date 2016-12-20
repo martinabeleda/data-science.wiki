@@ -22,11 +22,13 @@ Notes for the data science specialisation.
 
 # Data Camp
 
-## R - Importing Data
+## R - Importing and Cleaning Data
 [Importing Data in R](https://github.com/martinabeleda/data-science/wiki/Importing-Data-in-R)
 
-## R - Cleaning Data
 [Cleaning Data in R](https://github.com/martinabeleda/data-science/wiki/Cleaning-Data-in-R)
+
+## Data Manipulation
+
 
 ## Machine Learning
 [Intro to Machine Learning](https://github.com/martinabeleda/data-science/wiki/Intro-to-Machine-Learning)
