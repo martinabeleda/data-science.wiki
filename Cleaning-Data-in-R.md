@@ -52,4 +52,28 @@ sales5 <- separate(sales4, sales_ord_create_dttm,
                    c("ord_create_dt", "ord_create_time"), sep = " ")
 ```
 
+# Identifying Dates
+
+* `stringr` package
+    * `str_detect(vector, string)` - returns a subset of the elements in the vector that contain the string.
+
+* `lubridate` package
+    * `ymd()` - coerces date strings into `Date` objects. 
+
+```R
+## sales5 is pre-loaded
+
+# Load stringr
+library(stringr)
+
+# Find columns of sales5 containing "dt": date_cols
+date_cols <- str_detect(names(sales5), "dt")
+
+# Load lubridate
+library(lubridate)
+
+# Coerce date columns into Date objects
+sales5[, date_cols] <- lapply(sales5[,date_cols], ymd)
+```
+
 
