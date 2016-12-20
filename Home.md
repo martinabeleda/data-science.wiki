@@ -34,5 +34,6 @@ Notes for the data science specialisation.
 ## Machine Learning
 [Intro to Machine Learning](https://github.com/martinabeleda/data-science/wiki/Intro-to-Machine-Learning)
 
+[Machine Learning Toolbox](https://github.com/martinabeleda/data-science/wiki/Machine-Learning-Toolbox)
 
 
