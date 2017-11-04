@@ -14,12 +14,6 @@ Notes for the data science specialisation.
 
 [Week 4 - Simulation and Profiling](https://github.com/martinabeleda/data-science-coursera/wiki/Week-4-Simulation-and-Profiling)
 
-## Getting and Cleaning Data
-
-[Week 1](https://github.com/martinabeleda/data-science/wiki/Week-1)
-
-## Exploratory Data Analysis
-
 # Data Camp
 
 ## R - Importing and Cleaning Data
