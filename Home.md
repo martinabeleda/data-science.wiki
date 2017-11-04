@@ -14,20 +14,5 @@ Notes for the data science specialisation.
 
 [Week 4 - Simulation and Profiling](https://github.com/martinabeleda/data-science-coursera/wiki/Week-4-Simulation-and-Profiling)
 
-# Data Camp
-
-## R - Importing and Cleaning Data
-[Importing Data in R](https://github.com/martinabeleda/data-science/wiki/Importing-Data-in-R)
-
-[Cleaning Data in R](https://github.com/martinabeleda/data-science/wiki/Cleaning-Data-in-R)
-
-## Data Manipulation
-
-[Data Manipulation in R with dplyr](https://github.com/martinabeleda/data-science/wiki/Data-Manipulation-with-dplyr)
-
 ## Machine Learning
-[Intro to Machine Learning](https://github.com/martinabeleda/data-science/wiki/Intro-to-Machine-Learning)
-
-[Machine Learning Toolbox](https://github.com/martinabeleda/data-science/wiki/Machine-Learning-Toolbox)
-
 
